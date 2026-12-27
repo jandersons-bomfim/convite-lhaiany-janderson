@@ -431,6 +431,13 @@
       transform: translateY(0) scale(1);
     }
   </style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lhaiany &amp; Janderson — 27 de Janeiro de 2027">
+  <meta property="og:description" content="Convidamos você para celebrar o nosso casamento. Toque para abrir o convite.">
+  <meta property="og:url" content="https://jandersons-bomfim.github.io/convite-lhaiany-janderson/">
+  <meta property="og:image" content="https://jandersons-bomfim.github.io/convite-lhaiany-janderson/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 </head>
 <body class="antialiased selection:bg-gold/25 selection:text-olive-dark">
   <!-- Subtle Paper Grain Texture -->
@@ -763,14 +770,6 @@
       <!-- 6. WATERCOLOR COASTAL SUNSET HORIZON SCENE + COUPLE ART   -->
       <!-- ========================================================= -->
       <div class="relative w-full mt-4 overflow-hidden select-none couple-blend-top">
-        <!-- Original couple illustration integration with graceful fallback -->
-        <img
-          src="139699.png"
-          alt="Ilustração em aquarela de Lhaiany e Janderson abraçados à beira-mar ao pôr do sol, cercados por copos-de-leite"
-          class="hidden w-full h-auto object-cover object-bottom"
-          onload="this.classList.remove('hidden'); document.getElementById('couple-svg-fallback').classList.add('hidden');"
-          onerror="this.classList.add('hidden');"
-        />
 
         <!-- Integrated Watercolor SVG Scene with Illustrated Couple -->
         <div id="couple-svg-fallback" aria-hidden="true">
@@ -1045,10 +1044,12 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 class="font-script text-[44px] text-olive-dark leading-none mb-2">Obrigado!</h3>
+        <h3 class="font-script text-[44px] text-olive-dark leading-none mb-2">Quase lá!</h3>
         <p id="rsvp-success-text" class="font-serif text-[18px] text-olive leading-relaxed px-2">
           Sua confirmação foi registrada com muito carinho. Mal podemos esperar para celebrar juntos!
         </p>
+        <a id="wa-0" target="_blank" rel="noopener" class="btn-luxury block w-full py-3 mb-3 rounded-full bg-olive text-ivory font-sans text-[11px] tracking-[0.12em] uppercase text-center">Enviar para Janderson</a>
+        <a id="wa-1" target="_blank" rel="noopener" class="btn-luxury block w-full py-3 mb-3 rounded-full bg-olive text-ivory font-sans text-[11px] tracking-[0.12em] uppercase text-center">Enviar para Lhaiany</a>
         <button
           type="button"
           id="rsvp-done-btn"
@@ -1193,16 +1194,28 @@
       });
     });
 
+    const WHATSAPP_NUMEROS = ['5571987344340', '5571986612674'];
+
     rsvpForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('guest-name').value.trim();
       const attendance = document.querySelector('input[name="attendance"]:checked').value;
 
+      const linhas = ['Confirmação de presença - casamento Lhaiany & Janderson', 'Nome: ' + name,
+        attendance === 'sim' ? 'Vou comparecer' : 'Não poderei ir'];
+      if (attendance === 'sim') linhas.push('Pessoas: ' + document.getElementById('guests-count').value);
+      const recado = document.getElementById('guest-message').value.trim();
+      if (recado) linhas.push('Recado: ' + recado);
+      const texto = encodeURIComponent(linhas.join('\n'));
+      WHATSAPP_NUMEROS.forEach((numero, i) => {
+        document.getElementById('wa-' + i).href = 'https://wa.me/' + numero + '?text=' + texto;
+      });
+
       if (attendance === 'sim') {
-        rsvpSuccessText.textContent = `Obrigado, ${name}! Sua presença foi confirmada. Mal podemos esperar para celebrar juntos em Salvador!`;
+        rsvpSuccessText.textContent = `Falta um passo, ${name}: toque em um dos botões abaixo e envie a mensagem para confirmar sua presença.`;
         launchConfetti();
       } else {
-        rsvpSuccessText.textContent = `Obrigado por nos avisar, ${name}. Sentiremos sua falta, mas levaremos seu carinho conosco neste dia especial.`;
+        rsvpSuccessText.textContent = `${name}, toque em um dos botões abaixo e envie a mensagem para nos avisar. Sentiremos sua falta.`;
       }
 
       rsvpFormContainer.classList.add('hidden');
